@@ -274,7 +274,7 @@ def build_demand_profiles(
                     transfer.dot(shapes_cntry["demand"].fillna(0.0).values), index=group.index
                 )
                 if disagg_opt["geospatial"]["scaling"] == "absolute":
-                    factors /= l.sum()
+                    factors /= l.sum()  # Confermato analiticamente su carta
             else:
                 gdp_n = pd.Series(
                     transfer.dot(shapes_cntry["gdp"].fillna(1.0).values), index=group.index
@@ -300,10 +300,50 @@ def build_demand_profiles(
             for cntry, group in regions.geometry.groupby(regions.country)
         ],
         axis=1,
-    )
+    ) 
+
 
     start_date = pd.to_datetime(start_date)
     end_date = pd.to_datetime(end_date) - pd.Timedelta(hours=1)
+
+    customize_industrial_load = True
+    if customize_industrial_load:
+        l = gegis_load.loc[gegis_load.region_code == "KE"]["Electricity demand"]
+        industrial_energy = 56 * 1e6 * 1 # 56 TWh in MWh
+        industrial_dfs = []
+
+        for cntry, group in regions.geometry.groupby(regions.country):
+            shapes_cntry = shapes.loc[shapes.country == cntry]
+            transfer = shapes_to_shapes(group, shapes_cntry.geometry).T.tocsr()
+            
+            # Compute factors for industrial load
+            factors_i = pd.Series(
+                transfer.dot(shapes_cntry["IndustrialDemand"].fillna(0.0).values),
+                index=group.index
+            )
+            factors_i /= factors_i.sum()  # normalize to 1
+            
+            # Distribute industrial energy equally over hours
+            industrial_demand_country = pd.DataFrame(
+                np.outer(np.ones(len(l.index)), factors_i.values * industrial_energy / 8760),
+                index=l.index,
+                columns=factors_i.index
+            )
+            industrial_dfs.append(industrial_demand_country)
+
+        # Concatenate all countries
+        industrial_demand = pd.concat(industrial_dfs, axis=1)
+        folder = os.path.dirname(out_path)
+        industrial_out_path = os.path.join(folder, "industrial.csv") 
+        industrial_demand = industrial_demand.loc[start_date:end_date]
+        industrial_demand.to_csv(industrial_out_path, header=True)
+        
+        demand_profiles += industrial_demand.reindex(demand_profiles.index).fillna(0) 
+
+
+
+    #start_date = pd.to_datetime(start_date)
+    #end_date = pd.to_datetime(end_date) - pd.Timedelta(hours=1)
     demand_profiles = demand_profiles.loc[start_date:end_date]
     demand_profiles.to_csv(out_path, header=True)
 

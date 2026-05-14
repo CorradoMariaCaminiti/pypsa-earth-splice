@@ -56,7 +56,16 @@ doc/_build
 sample_pypsa_eur
 test/tmp/
 playground/
-
+input/
+postprocessing/ 
+output/ 
+master_v2.py 
+onsset/ 
+test/ 
+funcs.ipynb 
+detailed_tech_parameters.ipynb 
+calculateCOE.py 
+setup.py
 # Specific configuration files
 configs/scenarios/config.*.yaml
 !configs/scenarios/config.NG.yaml
