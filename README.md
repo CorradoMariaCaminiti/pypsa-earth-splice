@@ -4,7 +4,7 @@ SPDX-FileCopyrightText:  PyPSA-Earth and PyPSA-Eur Authors
 SPDX-License-Identifier: AGPL-3.0-or-later
 -->
 
-# PyPSA-Earth. A Flexible Python-based Open Optimisation Model to Study Energy System Futures around the World.
+# PyPSA-Earth-Splice: a revised version of [PyPSA-Earth](https://github.com/pypsa-meets-earth/pypsa-earth) to support integrated energy and electrification planning using through [SPLICE](https://github.com/CorradoMariaCaminiti/SPLICE).
 
 <p align="left">
 by
@@ -26,8 +26,9 @@ by
 [![Google Drive](https://img.shields.io/badge/Google%20Drive-4285F4?style=flat&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/13Z8Y9zgsh5IZaDNkkRyo1wkoMgbdUxT5?usp=sharing)
 [![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.apenergy.2023.121096-blue)](https://doi.org/10.1016/j.apenergy.2023.121096)
 
+## PyPSA-Earth-Splice
 
-**PyPSA-Earth: A Global Sector-Coupled Open-Source Multi-Energy System Model**
+PyPSA-Earth-Splice is a revised version of [PyPSA-Earth](https://github.com/pypsa-meets-earth/pypsa-earth) prepared to interface PyPSA-Earth with OnSSET through [SPLICE](https://github.com/CorradoMariaCaminiti/SPLICE). It supports integrated energy-system and electrification planning by connecting PyPSA-Earth workflows with SPLICE/OnSSET inputs and outputs.
 
 PyPSA-Earth is the first open-source global cross-sectoral energy system model with high spatial and temporal resolution. Originally it was derived from the European [PyPSA-Eur](https://pypsa-eur.readthedocs.io/en/latest/) model using new data and functions which provide capabilities for modelling the world energy system or any subset of it, enabling large-scale collaboration and transparent analysis for a sustainable energy future. It is suitable for operational studies, as well as expansion studies on combined generation, storage and transmission accounting for cross-sectoral interactions. The model provides two main features: (1) customizable data extraction and preparation scripts with global coverage for power and cross-sectoral modelling and (2) a [PyPSA](https://pypsa.readthedocs.io/en/latest/) energy modelling framework integration. In particular, the data includes energy demand, generation and medium to high-voltage networks from open sources, yet additional data can be further integrated. A broad range of clustering and grid meshing strategies help adapt the model to computational and practical needs.
 
@@ -79,16 +80,16 @@ There are multiple ways to get involved and learn more about our work:
 
 ## Installation
 
-1. Open your terminal at a location where you want to install pypsa-earth. Type the following in your terminal to download the package from GitHub:
+1. Open your terminal at a location where you want to install PyPSA-Earth-Splice. Type the following in your terminal to download the package from GitHub:
 
    ```bash
-      .../some/path/without/spaces % git clone https://github.com/pypsa-meets-earth/pypsa-earth.git
+      .../some/path/without/spaces % git clone https://github.com/CorradoMariaCaminiti/pypsa-earth-splice.git
    ```
 2. The python package requirements are curated in the `envs/environment.yaml` file.
    The environment can be installed using:
 
 ```bash
-    .../pypsa-earth % conda env create -f envs/environment.yaml
+    .../pypsa-earth-splice % conda env create -f envs/environment.yaml
 ```
 
    If the above takes longer than 30min, you might want to try mamba for faster installation:
@@ -96,21 +97,21 @@ There are multiple ways to get involved and learn more about our work:
 ```bash
     (base) conda install -c conda-forge mamba
 
-    .../pypsa-earth % mamba env create -f envs/environment.yaml
+    .../pypsa-earth-splice % mamba env create -f envs/environment.yaml
 ```
 
 3. For running the optimization one has to install the solver. We can recommend the open source HiGHs solver which installation manual is given [here](https://github.com/PyPSA/PyPSA/blob/633669d3f940ea256fb0a2313c7a499cbe0122a5/pypsa/linopt.py#L608-L632).
 4. To use jupyter lab (new jupyter notebooks) **continue** with the [ipython kernel installation](http://echrislynch.com/2019/02/01/adding-an-environment-to-jupyter-notebooks/) and test if your jupyter lab works:
 
    ```bash
-      .../pypsa-earth % ipython kernel install --user --name=pypsa-earth
-      .../pypsa-earth % jupyter lab
+      .../pypsa-earth-splice % ipython kernel install --user --name=pypsa-earth
+      .../pypsa-earth-splice % jupyter lab
    ```
 5. Verify or install a java redistribution from the [official website](https://www.oracle.com/java/technologies/downloads/) or equivalent.
    To verify the successful installation the following code can be tested from bash:
 
    ```bash
-      .../pypsa-earth % java -version
+      .../pypsa-earth-splice % java -version
    ```
 
    The expected output should resemble the following:
@@ -134,7 +135,7 @@ After checking out the tag, the model can be run as usual. Please make sure to u
 
 ## Test run on tutorial
 
-- In the folder open a terminal/command window to be located at this path `~/pypsa-earth/`
+- In the folder open a terminal/command window to be located at this path `~/pypsa-earth-splice/`
 - Activate the environment `conda activate pypsa-earth`
 - Rename config.tutorial.yaml to config.yaml. For instance in Linux:
   ```bash
@@ -158,11 +159,11 @@ After checking out the tag, the model can be run as usual. Please make sure to u
 
 ## Questions and Issues
 
-- We are happy to answer questions and help with issues **if they are public**. Through being public the wider community can benefit from the raised points. Some tips. **Bugs** and **feature requests** should be raised in the [**GitHub Issues**](https://github.com/pypsa-meets-earth/pypsa-earth/issues/new/choose). **General workflow** or **user questions** as well as discussion points should be posted at the [**GitHub Discussions**](https://github.com/pypsa-meets-earth/pypsa-earth/discussions/categories/q-a) tab. Happy coding.
+- We are happy to answer questions and help with issues **if they are public**. Through being public the wider community can benefit from the raised points. **Bugs** and **feature requests** specific to the SPLICE/OnSSET interface should be raised in this repository's [**GitHub Issues**](https://github.com/CorradoMariaCaminiti/pypsa-earth-splice/issues). General PyPSA-Earth workflow questions and upstream issues should be posted in the upstream [**GitHub Issues**](https://github.com/pypsa-meets-earth/pypsa-earth/issues/new/choose) or [**GitHub Discussions**](https://github.com/pypsa-meets-earth/pypsa-earth/discussions/categories/q-a). Happy coding.
 
 ## Documentation
 
-The documentation is available here: [documentation](https://pypsa-earth.readthedocs.io/en/latest/index.html).
+The upstream PyPSA-Earth documentation is available here: [documentation](https://pypsa-earth.readthedocs.io/en/latest/index.html). For SPLICE-specific usage, see [SPLICE](https://github.com/CorradoMariaCaminiti/SPLICE).
 
 ## Collaborators
 
